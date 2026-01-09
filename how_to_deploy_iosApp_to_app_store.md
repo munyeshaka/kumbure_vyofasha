@@ -251,7 +251,7 @@ team_id(ENV['DEVELOPMENT_TEAM'])
 
 ---
 
-## � File #4: `ios_deploy/Gemfile`
+## 📂 File #4: `ios_deploy/Gemfile`
 ### ios_deploy folder (in root of your project)
 
 Defines the Ruby dependencies for the environment.
@@ -267,7 +267,7 @@ gem "fastlane", "~> 2.230"
 ## 🚀 How to Deploy
 
 1.  Push changes to `main`.
-2.  Go to **GitHub Actions** -> **iOS Deploy (Nuxt + Capacitor)**.
+2.  Go to **GitHub Actions(Actions)** -> **iOS Deploy (Nuxt + Capacitor) [name of the workflow]**.
 3.  Click **Run workflow**.
 
 ---
