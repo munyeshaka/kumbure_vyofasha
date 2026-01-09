@@ -28,7 +28,7 @@ on:
       bundle_id:
         description: 'Bundle ID of the app'
         required: true
-        default: 'com.egeratech.greenpastures'
+        default: 'com.company.youApp'
 
 jobs:
   build-and-deploy:
@@ -143,6 +143,8 @@ jobs:
 ---
 
 ## 📂 File #2: `ios_deploy/fastlane/Fastfile`
+### ios_deploy folder (in root of your project)
+
 The heart of the automation. It handles version increments and communication with Apple.
 
 ```ruby
@@ -188,7 +190,7 @@ platform :ios do
     )
 
     # 3. Robust Versioning Logic
-    bundle_id = ENV['BUNDLE_ID'] || "com.egeratech.greenpastures"
+    bundle_id = ENV['BUNDLE_ID'] || "com.company.youApp"
     
     live_build = app_store_build_number(api_key: api_key, app_identifier: bundle_id, live: true)
     testflight_build = app_store_build_number(api_key: api_key, app_identifier: bundle_id, live: false)
@@ -237,10 +239,12 @@ end
 ---
 
 ## 📂 File #3: `ios_deploy/fastlane/Appfile`
+### ios_deploy folder (in root of your project)
+
 Defines the global app details.
 
 ```ruby
-app_identifier(ENV['BUNDLE_ID'] || "com.egeratech.greenpastures")
+app_identifier(ENV['BUNDLE_ID'] || "com.company.youApp")
 apple_id(ENV['APPLE_ID'])
 team_id(ENV['DEVELOPMENT_TEAM'])
 ```
@@ -248,6 +252,8 @@ team_id(ENV['DEVELOPMENT_TEAM'])
 ---
 
 ## � File #4: `ios_deploy/Gemfile`
+### ios_deploy folder (in root of your project)
+
 Defines the Ruby dependencies for the environment.
 
 ```ruby
